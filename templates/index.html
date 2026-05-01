@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SentimentAI | Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f4f7f6; margin: 0; }
+        nav { background: #333; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        nav div a { color: white; text-decoration: none; margin-left: 20px; font-size: 0.9rem; }
+        .logout { background: #dc3545; padding: 5px 15px; border-radius: 5px; }
+        .main-container { display: flex; justify-content: center; align-items: center; min-height: 80vh; padding: 20px; }
+        .card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); width: 100%; max-width: 500px; }
+        h1 { color: #333; text-align: center; }
+        textarea { width: 100%; height: 100px; padding: 10px; border-radius: 8px; border: 1px solid #ddd; margin-bottom: 1rem; box-sizing: border-box; font-size: 1rem; }
+        button { width: 100%; padding: 12px; background-color: #007bff; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem; }
+        .result { margin-top: 2rem; padding: 1rem; background-color: #f8f9fa; border-left: 5px solid #007bff; border-radius: 4px; }
+        .score { font-weight: bold; color: #007bff; }
+    </style>
+</head>
+<body>
+    <nav>
+        <span>Welcome, <b>{{ user }}</b></span>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/analyzer">Analyzer</a>
+            <a href="/logout" class="logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="card">
+            <h1>Sentiment Dashboard</h1>
+            <form method="POST">
+                <textarea name="text_input" placeholder="Type your sentence here..." required></textarea>
+                <button type="submit">Analyze Sentiment</button>
+            </form>
+
+            {% if result %}
+            <div class="result">
+                <h3>Analysis Results:</h3>
+                <p><strong>Input:</strong> {{ result.text }}</p>
+                <p><strong>Sentiment:</strong> <span class="score">{{ result.classification }}</span></p>
+                <p><strong>Polarity:</strong> {{ result.polarity }}</p>
+                <p><strong>Subjectivity:</strong> {{ result.subjectivity }}</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
